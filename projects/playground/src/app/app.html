@@ -1,0 +1,80 @@
+<header>
+  <h1>wisen-ngsignalguard <small>playground</small></h1>
+  <p class="tagline">Catch signal mutations before they become reactive bugs.</p>
+</header>
+
+<section class="tiles">
+  <div class="tile"><b data-testid="mutations">{{ guard.statistics().mutations }}</b><span>observed mutations</span></div>
+  <div class="tile bad"><b data-testid="blocked">{{ guard.statistics().blockedMutations }}</b><span>blocked</span></div>
+  <div class="tile"><b>{{ guard.statistics().arrayMutations }}</b><span>array mutations</span></div>
+  <div class="tile"><b>{{ guard.statistics().mutableUpdates }}</b><span>mutable callbacks</span></div>
+  <div class="tile"><b>{{ guard.statistics().sameReferenceUpdates }}</b><span>same reference</span></div>
+</section>
+
+<section class="panel modes">
+  <strong>Mode</strong>
+  @for (m of modes; track m) {
+    <button type="button" [class.on]="mode() === m" (click)="reset(m)">{{ m }}</button>
+  }
+  <output data-testid="message">{{ message() }}</output>
+</section>
+
+<main>
+  <section class="panel">
+    <h2>Actions</h2>
+    @for (g of groups; track g) {
+      <h3>{{ g }}</h3>
+      <div class="actions">
+        @for (s of inGroup(g); track s) {
+          <button type="button" (click)="run(s)">{{ s.title }}</button>
+        }
+      </div>
+    }
+  </section>
+
+  <section class="panel">
+    <h2>State</h2>
+    @if (shown()) {
+      <div class="states" [class.differs]="consumer() !== actual">
+        <div><h3>What consumers were notified of</h3><pre data-testid="consumer">{{ consumer() }}</pre></div>
+        <div><h3>What the object contains</h3><pre data-testid="actual">{{ actual }}</pre></div>
+      </div>
+      @if (consumer() !== actual) {
+        <p class="alert" data-testid="differs">The two differ: the state changed, but Angular was not notified.</p>
+      }
+    }
+  </section>
+
+  <section class="panel">
+    <h2>Latest diagnostic</h2>
+    @if (guard.latestDiagnostic(); as d) {
+      <div class="diag {{ d.severity }}" data-testid="latest">
+        <strong>{{ d.code }} {{ d.title }}</strong>&ngsp;<em>{{ d.severity }}, {{ d.confidence }}</em>
+        <p><code>{{ d.signalName }}</code> @if (d.path) {<code>{{ d.path }}</code>} @if (d.operation) {<code>{{ d.operation }}</code>}</p>
+        <p>{{ d.message }}</p>
+        @for (s of d.suggestions; track s) {<pre>{{ s }}</pre>}
+      </div>
+    } @else {
+      <p class="muted">Nothing yet. Try an action.</p>
+    }
+  </section>
+
+  <section class="panel">
+    <h2>History <small>{{ history().length }}</small></h2>
+    <div class="actions">
+      <button type="button" (click)="export()">Export JSON</button>
+      <button type="button" (click)="guard.clearDiagnostics(); json.set('')">Clear</button>
+    </div>
+    @if (json()) {<pre data-testid="json">{{ json() }}</pre>}
+    <table>
+      <thead><tr><th>Code</th><th>Signal</th><th>Path</th><th>Operation</th></tr></thead>
+      <tbody>
+        @for (d of history(); track d) {
+          <tr><td>{{ d.code }}</td><td>{{ d.signalName }}</td><td>{{ d.path }}</td><td>{{ d.operation }}</td></tr>
+        }
+      </tbody>
+    </table>
+    <h3>Most flagged</h3>
+    <pre>{{ guard.statistics().topSignals | json }}</pre>
+  </section>
+</main>

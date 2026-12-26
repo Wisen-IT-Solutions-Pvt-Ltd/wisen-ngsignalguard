@@ -1,0 +1,48 @@
+{
+  "measuredAt": "2026-12-26T05:09:28.889Z",
+  "method": "Angular CLI production build of a minimal zoneless app, gzip -9 of all JS, minus the same app without the library",
+  "angular": "20.3.36",
+  "baselineGzip": 31258,
+  "results": [
+    {
+      "scenario": "core (guardedSignal)",
+      "incrementalGzip": 5901,
+      "target": 4096,
+      "targetMet": false,
+      "budget": 6144,
+      "withinBudget": true
+    },
+    {
+      "scenario": "immutableSignal + patchSignal only",
+      "incrementalGzip": 689,
+      "target": null,
+      "targetMet": null,
+      "budget": 1536,
+      "withinBudget": true
+    },
+    {
+      "scenario": "core + collectionGuard",
+      "incrementalGzip": 6398,
+      "target": null,
+      "targetMet": null,
+      "budget": 6656,
+      "withinBudget": true
+    },
+    {
+      "scenario": "core + provideSignalGuard",
+      "incrementalGzip": 7624,
+      "target": null,
+      "targetMet": null,
+      "budget": 8192,
+      "withinBudget": true
+    },
+    {
+      "scenario": "full public API",
+      "incrementalGzip": 8497,
+      "target": 10240,
+      "targetMet": true,
+      "budget": 10240,
+      "withinBudget": true
+    }
+  ]
+}

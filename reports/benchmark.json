@@ -1,0 +1,465 @@
+{
+  "measuredAt": "2026-12-26T05:10:16.778Z",
+  "node": "v24.18.0",
+  "cpu": "Intel(R) Core(TM) i7-10870H CPU @ 2.20GHz",
+  "angular": "20.3.36",
+  "method": "median of 9 rounds after 3 warm-up rounds, development mode",
+  "results": [
+    {
+      "group": "primitive read",
+      "name": "native signal",
+      "operations": 100000,
+      "totalMs": 0.526,
+      "nsPerOp": 5.3
+    },
+    {
+      "group": "primitive write",
+      "name": "native signal",
+      "operations": 100000,
+      "totalMs": 1.128,
+      "nsPerOp": 11.3
+    },
+    {
+      "group": "object write (new object with update)",
+      "name": "native signal",
+      "operations": 100000,
+      "totalMs": 3.87,
+      "nsPerOp": 38.7
+    },
+    {
+      "group": "property read s().count",
+      "name": "native signal",
+      "operations": 100000,
+      "totalMs": 0.527,
+      "nsPerOp": 5.3
+    },
+    {
+      "group": "nested read, 4 levels",
+      "name": "native signal",
+      "operations": 10000,
+      "totalMs": 0.105,
+      "nsPerOp": 10.5
+    },
+    {
+      "group": "create signal",
+      "name": "native signal",
+      "operations": 10000,
+      "totalMs": 0.889,
+      "nsPerOp": 88.9
+    },
+    {
+      "group": "primitive read",
+      "name": "guard off",
+      "operations": 100000,
+      "totalMs": 0.604,
+      "nsPerOp": 6
+    },
+    {
+      "group": "primitive write",
+      "name": "guard off",
+      "operations": 100000,
+      "totalMs": 1.15,
+      "nsPerOp": 11.5
+    },
+    {
+      "group": "object write (new object with update)",
+      "name": "guard off",
+      "operations": 100000,
+      "totalMs": 3.838,
+      "nsPerOp": 38.4
+    },
+    {
+      "group": "property read s().count",
+      "name": "guard off",
+      "operations": 100000,
+      "totalMs": 0.628,
+      "nsPerOp": 6.3
+    },
+    {
+      "group": "nested read, 4 levels",
+      "name": "guard off",
+      "operations": 10000,
+      "totalMs": 0.121,
+      "nsPerOp": 12.1
+    },
+    {
+      "group": "create signal",
+      "name": "guard off",
+      "operations": 10000,
+      "totalMs": 2.118,
+      "nsPerOp": 211.8
+    },
+    {
+      "group": "primitive read",
+      "name": "guarded (warn)",
+      "operations": 100000,
+      "totalMs": 0.562,
+      "nsPerOp": 5.6
+    },
+    {
+      "group": "primitive write",
+      "name": "guarded (warn)",
+      "operations": 100000,
+      "totalMs": 3.042,
+      "nsPerOp": 30.4
+    },
+    {
+      "group": "object write (new object with update)",
+      "name": "guarded (warn)",
+      "operations": 100000,
+      "totalMs": 519.024,
+      "nsPerOp": 5190.2
+    },
+    {
+      "group": "property read s().count",
+      "name": "guarded (warn)",
+      "operations": 100000,
+      "totalMs": 4.812,
+      "nsPerOp": 48.1
+    },
+    {
+      "group": "nested read, 4 levels",
+      "name": "guarded (warn)",
+      "operations": 10000,
+      "totalMs": 4.073,
+      "nsPerOp": 407.3
+    },
+    {
+      "group": "create signal",
+      "name": "guarded (warn)",
+      "operations": 10000,
+      "totalMs": 230.803,
+      "nsPerOp": 23080.3
+    },
+    {
+      "group": "primitive read",
+      "name": "guarded (throw)",
+      "operations": 100000,
+      "totalMs": 0.534,
+      "nsPerOp": 5.3
+    },
+    {
+      "group": "primitive write",
+      "name": "guarded (throw)",
+      "operations": 100000,
+      "totalMs": 2.729,
+      "nsPerOp": 27.3
+    },
+    {
+      "group": "object write (new object with update)",
+      "name": "guarded (throw)",
+      "operations": 100000,
+      "totalMs": 506.262,
+      "nsPerOp": 5062.6
+    },
+    {
+      "group": "property read s().count",
+      "name": "guarded (throw)",
+      "operations": 100000,
+      "totalMs": 5.137,
+      "nsPerOp": 51.4
+    },
+    {
+      "group": "nested read, 4 levels",
+      "name": "guarded (throw)",
+      "operations": 10000,
+      "totalMs": 3.512,
+      "nsPerOp": 351.2
+    },
+    {
+      "group": "create signal",
+      "name": "guarded (throw)",
+      "operations": 10000,
+      "totalMs": 243.811,
+      "nsPerOp": 24381.1
+    },
+    {
+      "group": "primitive read",
+      "name": "guarded (freeze)",
+      "operations": 100000,
+      "totalMs": 0.551,
+      "nsPerOp": 5.5
+    },
+    {
+      "group": "primitive write",
+      "name": "guarded (freeze)",
+      "operations": 100000,
+      "totalMs": 2.706,
+      "nsPerOp": 27.1
+    },
+    {
+      "group": "object write (new object with update)",
+      "name": "guarded (freeze)",
+      "operations": 100000,
+      "totalMs": 272.554,
+      "nsPerOp": 2725.5
+    },
+    {
+      "group": "property read s().count",
+      "name": "guarded (freeze)",
+      "operations": 100000,
+      "totalMs": 0.861,
+      "nsPerOp": 8.6
+    },
+    {
+      "group": "nested read, 4 levels",
+      "name": "guarded (freeze)",
+      "operations": 10000,
+      "totalMs": 0.202,
+      "nsPerOp": 20.2
+    },
+    {
+      "group": "create signal",
+      "name": "guarded (freeze)",
+      "operations": 10000,
+      "totalMs": 355.747,
+      "nsPerOp": 35574.7
+    },
+    {
+      "group": "primitive read",
+      "name": "immutableSignal",
+      "operations": 100000,
+      "totalMs": 0.469,
+      "nsPerOp": 4.7
+    },
+    {
+      "group": "primitive write",
+      "name": "immutableSignal",
+      "operations": 100000,
+      "totalMs": 6.843,
+      "nsPerOp": 68.4
+    },
+    {
+      "group": "object write (new object with update)",
+      "name": "immutableSignal",
+      "operations": 100000,
+      "totalMs": 337.379,
+      "nsPerOp": 3373.8
+    },
+    {
+      "group": "property read s().count",
+      "name": "immutableSignal",
+      "operations": 100000,
+      "totalMs": 1.011,
+      "nsPerOp": 10.1
+    },
+    {
+      "group": "nested read, 4 levels",
+      "name": "immutableSignal",
+      "operations": 10000,
+      "totalMs": 0.222,
+      "nsPerOp": 22.2
+    },
+    {
+      "group": "create signal",
+      "name": "immutableSignal",
+      "operations": 10000,
+      "totalMs": 167.044,
+      "nsPerOp": 16704.4
+    },
+    {
+      "group": "nested mutation",
+      "name": "warn, repeats suppressed",
+      "operations": 1000,
+      "totalMs": 3.391,
+      "nsPerOp": 3391.5
+    },
+    {
+      "group": "array push",
+      "name": "warn, repeats suppressed",
+      "operations": 1000,
+      "totalMs": 1.823,
+      "nsPerOp": 1823.3
+    },
+    {
+      "group": "nested mutation",
+      "name": "warn, every one reported to a callback",
+      "operations": 1000,
+      "totalMs": 13.061,
+      "nsPerOp": 13060.8
+    },
+    {
+      "group": "array push",
+      "name": "warn, every one reported to a callback",
+      "operations": 1000,
+      "totalMs": 6.533,
+      "nsPerOp": 6532.5
+    },
+    {
+      "group": "nested mutation",
+      "name": "warn, reported with stack",
+      "operations": 1000,
+      "totalMs": 40.882,
+      "nsPerOp": 40881.8
+    },
+    {
+      "group": "array push",
+      "name": "warn, reported with stack",
+      "operations": 1000,
+      "totalMs": 30.726,
+      "nsPerOp": 30725.7
+    },
+    {
+      "group": "nested mutation",
+      "name": "throw (caught)",
+      "operations": 1000,
+      "totalMs": 19.054,
+      "nsPerOp": 19054.1
+    },
+    {
+      "group": "collection",
+      "name": "Set.add, guarded",
+      "operations": 1000,
+      "totalMs": 1.262,
+      "nsPerOp": 1261.7
+    },
+    {
+      "group": "10,000 rows: create signal",
+      "name": "native signal",
+      "operations": 1,
+      "totalMs": 0,
+      "nsPerOp": 300
+    },
+    {
+      "group": "10,000 rows: first full read",
+      "name": "native signal",
+      "operations": 1,
+      "totalMs": 0.182,
+      "nsPerOp": 181700
+    },
+    {
+      "group": "10,000 rows: repeated full read",
+      "name": "native signal",
+      "operations": 1,
+      "totalMs": 0.14,
+      "nsPerOp": 140300
+    },
+    {
+      "group": "10,000 rows: append one immutably",
+      "name": "native signal",
+      "operations": 1,
+      "totalMs": 0.027,
+      "nsPerOp": 27000
+    },
+    {
+      "group": "10,000 rows: create signal",
+      "name": "guarded (warn)",
+      "operations": 1,
+      "totalMs": 0.018,
+      "nsPerOp": 17500
+    },
+    {
+      "group": "10,000 rows: first full read",
+      "name": "guarded (warn)",
+      "operations": 1,
+      "totalMs": 26.608,
+      "nsPerOp": 26608400
+    },
+    {
+      "group": "10,000 rows: repeated full read",
+      "name": "guarded (warn)",
+      "operations": 1,
+      "totalMs": 9.047,
+      "nsPerOp": 9047300
+    },
+    {
+      "group": "10,000 rows: append one immutably",
+      "name": "guarded (warn)",
+      "operations": 1,
+      "totalMs": 5.558,
+      "nsPerOp": 5557600
+    },
+    {
+      "group": "10,000 rows: create signal",
+      "name": "immutableSignal",
+      "operations": 1,
+      "totalMs": 74.883,
+      "nsPerOp": 74882700
+    },
+    {
+      "group": "10,000 rows: first full read",
+      "name": "immutableSignal",
+      "operations": 1,
+      "totalMs": 0.982,
+      "nsPerOp": 982200
+    },
+    {
+      "group": "10,000 rows: repeated full read",
+      "name": "immutableSignal",
+      "operations": 1,
+      "totalMs": 0.949,
+      "nsPerOp": 949200
+    },
+    {
+      "group": "10,000 rows: append one immutably",
+      "name": "immutableSignal",
+      "operations": 1,
+      "totalMs": 7.341,
+      "nsPerOp": 7340800
+    },
+    {
+      "group": "10,000 rows: snapshot()",
+      "name": "guarded (warn)",
+      "operations": 1,
+      "totalMs": 41.646,
+      "nsPerOp": 41646100
+    },
+    {
+      "group": "1,000 levels deep: walk",
+      "name": "maxDepth 20 (default)",
+      "operations": 1000,
+      "totalMs": 0.094,
+      "nsPerOp": 93.7
+    },
+    {
+      "group": "1,000 levels deep: walk",
+      "name": "maxDepth 2000",
+      "operations": 1000,
+      "totalMs": 0.771,
+      "nsPerOp": 771
+    },
+    {
+      "group": "create signal (production build)",
+      "name": "native signal",
+      "operations": 10000,
+      "totalMs": 0.524,
+      "nsPerOp": 52.4
+    },
+    {
+      "group": "create signal (production build)",
+      "name": "guardedSignal, in an injection context",
+      "operations": 10000,
+      "totalMs": 1.244,
+      "nsPerOp": 124.4
+    },
+    {
+      "group": "create signal (production build)",
+      "name": "guardedSignal, outside one",
+      "operations": 10000,
+      "totalMs": 1.129,
+      "nsPerOp": 112.9
+    }
+  ],
+  "memory": [
+    {
+      "name": "native signal({ a: 1 })",
+      "count": 20000,
+      "bytesEach": 513
+    },
+    {
+      "name": "guardedSignal({ a: 1 })",
+      "count": 20000,
+      "bytesEach": 1723
+    },
+    {
+      "name": "proxy overhead per row read (2 objects)",
+      "count": 10000,
+      "bytesEach": 366
+    },
+    {
+      "name": "heap growth after 200,000 updates and mutations (total)",
+      "count": 1,
+      "bytesEach": -8208
+    }
+  ]
+}

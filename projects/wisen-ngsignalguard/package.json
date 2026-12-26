@@ -1,0 +1,41 @@
+{
+  "name": "wisen-ngsignalguard",
+  "version": "0.1.0",
+  "description": "Detects and prevents direct mutations of Angular signal values: nested objects, arrays, same-reference updates and mutable update callbacks. Catch signal mutations before they become reactive bugs.",
+  "license": "MIT",
+  "author": "Wisen IT Solutions, Chennai, India",
+  "homepage": "https://www.javascripttrainingcourses.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-ngsignalguard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-ngsignalguard/issues"
+  },
+  "sideEffects": false,
+  "keywords": [
+    "angular",
+    "angular-signals",
+    "signal-guard",
+    "signal-debugger",
+    "signal-mutation",
+    "mutation-detection",
+    "immutability",
+    "reactive-state",
+    "state-debugging",
+    "angular-devtools",
+    "typescript",
+    "proxy",
+    "signals",
+    "wisen"
+  ],
+  "peerDependencies": {
+    "@angular/core": ">=20.0.0 <23.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

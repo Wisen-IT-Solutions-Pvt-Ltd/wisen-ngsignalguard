@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wisen-ngsignalguard: catch Angular signal mutations before they become reactive bugs</title>
+<meta name="description" content="wisen-ngsignalguard is a small Angular library that finds code changing a signal value without the signal: direct and nested object mutations, array mutations, same-reference updates and mutable update callbacks. Real Angular signals, privacy by default, off in production.">
+<meta name="keywords" content="angular, angular signals, signal mutation, mutation detection, immutability, immutable state, angular devtools, reactive state, proxy, typescript">
+<meta name="author" content="Wisen IT Solutions">
+<link rel="canonical" href="https://wisen-it-solutions-pvt-ltd.github.io/wisen-ngsignalguard/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="wisen-ngsignalguard: catch signal mutations">
+<meta property="og:description" content="Find code that changes Angular signal values without notifying anyone, and see the immutable alternative.">
+<meta property="og:url" content="https://wisen-it-solutions-pvt-ltd.github.io/wisen-ngsignalguard/">
+<meta property="og:site_name" content="wisen-ngsignalguard">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c3002f'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "wisen-ngsignalguard",
+  "description": "Catch signal mutations before they become reactive bugs. Mutation diagnostics for Angular signals.",
+  "codeRepository": "https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-ngsignalguard",
+  "programmingLanguage": "TypeScript",
+  "runtimePlatform": "Angular 20, 21, 22",
+  "license": "https://opensource.org/licenses/MIT",
+  "version": "0.1.0",
+  "url": "https://wisen-it-solutions-pvt-ltd.github.io/wisen-ngsignalguard/",
+  "author": [
+    {"@type": "Person", "name": "Kannan Wisen (Kannan Subash)"},
+    {"@type": "Person", "name": "Gym Prathap"}
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Wisen IT Solutions",
+    "url": "https://www.javascripttrainingcourses.com/",
+    "email": "info@wisenitsolutions.com",
+    "address": {"@type": "PostalAddress", "addressLocality": "Chennai", "addressCountry": "IN"}
+  }
+}
+</script>
+<style>
+:root{--ink:#1b2130;--muted:#5a6475;--line:#d9dde4;--bg:#fff;--soft:#f6f7f9;--accent:#c3002f;--ok:#1d6b3a;--bad:#a4161a;--warn:#8a5300}
+@media (prefers-color-scheme:dark){:root{--ink:#e6e9ef;--muted:#a3abba;--line:#343b48;--bg:#14171d;--soft:#1b1f27;--accent:#ff6b8b}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+header.hero{background:var(--soft);border-bottom:1px solid var(--line)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.hero .wrap{padding-top:48px;padding-bottom:40px}
+h1{font-size:2.2rem;line-height:1.2;margin:0 0 .5rem}
+.tag{font-size:1.25rem;color:var(--muted);margin:0 0 1.5rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.btn{display:inline-block;padding:.55rem 1rem;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9rem}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto}
+.install{margin:1.25rem 0 0}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+h2{font-size:1.45rem;margin:0 0 .75rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--bg)}
+.card h3{margin:0 0 .35rem;font-size:1.05rem}
+.card p{margin:0;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.s-ok{color:var(--ok);font-weight:700}.s-bad{color:var(--bad);font-weight:700}.s-warn{color:var(--warn);font-weight:700}
+ul.docs{columns:2;padding-left:1.1rem}@media(max-width:640px){ul.docs{columns:1}}
+footer{padding:28px 0 48px;color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>wisen-ngsignalguard</h1>
+    <p class="tag">Catch signal mutations before they become reactive bugs.</p>
+    <p><code>products().push(item)</code> changes the array, but the signal never hears about it. Nothing fails; the
+      template is simply out of date. wisen-ngsignalguard reports such changes with their exact path and shows the
+      immutable version. A guarded signal is a real Angular signal, and in production builds it is exactly
+      <code>signal(value)</code>.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-ngsignalguard">Source on GitHub</a>
+      <a class="btn alt" href="https://www.npmjs.com/package/wisen-ngsignalguard">npm</a>
+      <a class="btn alt" href="getting-started.html">Getting started</a>
+    </div>
+    <pre class="install"><code>npm install wisen-ngsignalguard</code></pre>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>One word to change</h2>
+<pre><code>import { guardedSignal } from 'wisen-ngsignalguard';
+
+const cart = guardedSignal({ items: [] as Item[] }, { name: 'cart' });
+
+cart().items.push(newItem);</code></pre>
+<pre><code>[SignalGuard] WARNING NSG003: Array mutation detected
+
+Signal: cart
+Path: $.items
+Operation: push()
+
+The value was changed without the signal setter. Computed signals, effects and templates may not be notified.
+
+Suggested alternative:
+
+cart.update((current) =&gt; ({ ...current, items: [...current.items, newItem] }));</code></pre>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><h3>Finds mutations</h3><p>Objects, nested objects and arrays: assignment, <code>delete</code>, index and <code>length</code> writes, and all nine mutating array methods. Map and Set with an optional guard.</p></div>
+      <div class="card"><h3>Checks updates</h3><p>Same-reference updates, <code>update()</code> callbacks that mutate, nested writes, and updates your <code>equal</code> function swallowed.</p></div>
+      <div class="card"><h3>Warns or blocks</h3><p><code>warn</code> changes nothing, <code>throw</code> rejects the change before it happens, <code>freeze</code> stores a frozen copy, <code>off</code> is a plain signal.</p></div>
+      <div class="card"><h3>Guards what you do not own</h3><p><code>guardedReadonly()</code> protects inputs, computed values and store selectors without changing dependency tracking.</p></div>
+      <div class="card"><h3>Keeps guarantees</h3><p><code>immutableSignal()</code> is deeply frozen in development and production, with read-only types, for under 1 KB.</p></div>
+      <div class="card"><h3>Says how sure it is</h3><p>Each finding is confirmed, inferred or unknown. History, statistics, JSON export and custom reporters are included.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Diagnostic codes</h2>
+    <table>
+      <thead><tr><th>Code</th><th>Diagnostic</th><th>Severity</th></tr></thead>
+      <tbody>
+        <tr><td>NSG001</td><td>Direct mutation</td><td class="s-warn">warning</td></tr>
+        <tr><td>NSG002</td><td>Nested mutation</td><td class="s-warn">warning</td></tr>
+        <tr><td>NSG003</td><td>Array mutation</td><td class="s-warn">warning</td></tr>
+        <tr><td>NSG004</td><td>Collection mutation</td><td class="s-warn">warning</td></tr>
+        <tr><td>NSG005</td><td>Same-reference update</td><td class="s-warn">warning / info</td></tr>
+        <tr><td>NSG006</td><td>Mutable update callback</td><td class="s-warn">warning / info</td></tr>
+        <tr><td>NSG007</td><td>Equality suppressed update</td><td>info</td></tr>
+        <tr><td>NSG008</td><td>Possible stale-reference mutation</td><td class="s-warn">warning</td></tr>
+        <tr><td>NSG009</td><td>High-frequency updates (opt-in)</td><td class="s-warn">warning</td></tr>
+        <tr><td>NSG010</td><td>Reentrant update</td><td class="s-warn">warning</td></tr>
+        <tr><td>NSG011</td><td>Unsupported object type</td><td>info</td></tr>
+        <tr><td>NSG012</td><td>Mutation blocked</td><td class="s-bad">error</td></tr>
+        <tr><td>NSG013</td><td>Guard depth limit reached</td><td>info</td></tr>
+        <tr><td>NSG014</td><td>Value already guarded by another signal</td><td>info</td></tr>
+        <tr><td>NSG015</td><td>Diagnostic capacity exceeded</td><td>info</td></tr>
+      </tbody>
+    </table>
+    <p><a href="diagnostic-codes.html">What each code means and what to do</a>.</p>
+  </section>
+
+  <section>
+    <h2>Good to know</h2>
+    <ul>
+      <li><strong>Private by default.</strong> Diagnostics contain property names, never values, and sensitive names are redacted. Nothing is sent anywhere.</li>
+      <li><strong>Tested</strong> on Angular 20, 21 and 22, zoneless, with server rendering and hydration.</li>
+      <li><strong>References differ in development.</strong> Guarded objects are proxies, so they are not <code>===</code> to your originals. <a href="object-identity.html">Read about object identity</a>.</li>
+      <li><strong>Not everything can be seen.</strong> Changes through your original reference bypass the guard unless you choose <code>ownership: 'clone'</code>. <a href="limitations.html">All limitations</a>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Documentation</h2>
+    <ul class="docs">
+      <li><a href="getting-started.html">Getting started</a></li>
+      <li><a href="configuration.html">Configuration</a></li>
+      <li><a href="guard-modes.html">Guard modes</a></li>
+      <li><a href="mutation-detection.html">Mutation detection</a></li>
+      <li><a href="array-mutations.html">Array mutations</a></li>
+      <li><a href="collection-support.html">Map and Set</a></li>
+      <li><a href="same-reference-updates.html">Same-reference updates</a></li>
+      <li><a href="equality-functions.html">Custom equality</a></li>
+      <li><a href="object-identity.html">Object identity</a></li>
+      <li><a href="readonly-signals.html">Read-only signals</a></li>
+      <li><a href="immutability.html">Immutability</a></li>
+      <li><a href="diagnostic-codes.html">Diagnostic codes</a></li>
+      <li><a href="performance.html">Performance</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="api-reference.html">API reference</a></li>
+      <li><a href="architecture.html">Architecture</a></li>
+      <li><a href="limitations.html">Limitations</a></li>
+      <li><a href="https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-ngsignalguard/blob/main/CHANGELOG.md">Changelog</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Learn it in a course</h2>
+    <p>Wisen IT Solutions uses wisen-ngsignalguard in its
+      <a href="https://www.javascripttrainingcourses.com/frontend/angular-training/" title="Angular Course">Angular Course</a>,
+      where participants find out why a <code>push()</code> never reached the template and write the immutable update
+      themselves. Its generic and recursive types are a worked example in our
+      <a href="https://www.javascripttrainingcourses.com/typescript-course/" title="TypeScript Course">TypeScript Course</a>.
+      More courses are on the
+      <a href="https://www.javascripttrainingcourses.com/" title="JavaScript Training Courses by Wisen IT Solutions">Wisen IT Solutions home page</a>.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>wisen-ngsignalguard 0.1.0 · MIT License · by Kannan Wisen (Kannan Subash) and Gym Prathap,
+    <a href="https://www.javascripttrainingcourses.com/">Wisen IT Solutions</a>, Chennai, India ·
+    <a href="https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-ngsignalguard/issues">Report an issue</a> ·
+    <a href="mailto:info@wisenitsolutions.com">info@wisenitsolutions.com</a></p>
+</footer>
+</body>
+</html>
